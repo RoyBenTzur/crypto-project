@@ -1,0 +1,117 @@
+.coin-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.coin-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.coin-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.coin-image {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #020617;
+}
+
+.coin-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.coin-symbol {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.coin-name {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.coin-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.coin-more-info-button {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  font-size: 0.75rem;
+}
+
+.coin-switch {
+  position: relative;
+  display: inline-flex;
+  width: 38px;
+  height: 20px;
+}
+
+.coin-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.coin-switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #4b5563;
+  transition: 0.2s;
+  border-radius: 999px;
+}
+
+.coin-switch-slider::before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.2s;
+  border-radius: 50%;
+}
+
+.coin-switch input:checked + .coin-switch-slider {
+  background-color: #22c55e;
+}
+
+.coin-switch input:checked + .coin-switch-slider::before {
+  transform: translateX(16px);
+}
+
+.coin-details {
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+  padding-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.coin-prices p {
+  margin: 0.1rem 0;
+}
+
+.coin-details-error {
+  color: #f97373;
+}

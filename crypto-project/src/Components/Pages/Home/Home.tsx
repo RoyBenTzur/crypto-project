@@ -33,9 +33,21 @@ function Home() {
         dispatch(setCoins(Array.isArray(data) ? data : []));
         dispatch(setCoinsStatus("succeeded"));
         dispatch(setCoinsError(undefined));
-      } catch (e) {
+      } catch (e: unknown) {
         dispatch(setCoinsStatus("failed"));
-        dispatch(setCoinsError("Failed to load coins list."));
+        const code =
+          e && typeof e === "object" && "response" in e
+            ? (e as { response?: { status?: number } }).response?.status
+            : undefined;
+        if (code === 429) {
+          dispatch(
+            setCoinsError(
+              "CoinGecko rate limit. Wait 1–2 minutes, then click Retry."
+            )
+          );
+        } else {
+          dispatch(setCoinsError("Failed to load coins list."));
+        }
       }
     }
 
@@ -65,10 +77,19 @@ function Home() {
         {status === "loading" && <Loader />}
 
         {status === "failed" && (
-          <p className="home-error">{error ?? "Something went wrong."}</p>
+          <div className="home-failed">
+            <p className="home-error">{error ?? "Something went wrong."}</p>
+            <button
+              type="button"
+              className="home-retry"
+              onClick={() => dispatch(setCoinsStatus("idle"))}
+            >
+              Retry
+            </button>
+          </div>
         )}
 
-        {status !== "loading" && filteredCoins.length === 0 && (
+        {status !== "loading" && status !== "failed" && filteredCoins.length === 0 && (
           <p className="home-empty">No coins match your search.</p>
         )}
 

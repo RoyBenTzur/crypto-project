@@ -3,18 +3,46 @@ import type { CoinModel } from "../Models/CoinModel";
 import type { CoinDetailsModel } from "../Models/CoinDetailsModel";
 import type { AiCoinMarketDataModel } from "../Models/AiCoinMarketDataModel";
 
-const COINGECKO_BASE_URL = "https://api.coingecko.com/api/v3";
+const COINGECKO_BASE_URL =
+  import.meta.env.DEV ? "/coingecko/api/v3" : "https://api.coingecko.com/api/v3";
+
+const MARKETS_CACHE_MS = 5 * 60 * 1000; // 5 minutes
+let marketsCache: { data: CoinModel[]; at: number } | null = null;
+let getMarketsPromise: Promise<CoinModel[]> | null = null;
 
 class CoinGeckoService {
   async getMarkets(): Promise<CoinModel[]> {
-    const url = `${COINGECKO_BASE_URL}/coins/markets`;
-    const response = await axios.get<CoinModel[]>(url, {
-      params: {
-        vs_currency: "usd",
-      },
-    });
+    const now = Date.now();
+    if (marketsCache && now - marketsCache.at < MARKETS_CACHE_MS) {
+      return marketsCache.data;
+    }
+    if (getMarketsPromise) {
+      return getMarketsPromise;
+    }
 
-    return response.data;
+    getMarketsPromise = (async () => {
+      try {
+        const url = `${COINGECKO_BASE_URL}/coins/markets`;
+        const response = await axios.get<CoinModel[]>(url, {
+          params: { vs_currency: "usd" },
+        });
+        marketsCache = { data: response.data, at: Date.now() };
+        return response.data;
+      } catch (e: unknown) {
+        const status =
+          e && typeof e === "object" && "response" in e
+            ? (e as { response?: { status?: number } }).response?.status
+            : undefined;
+        if (status === 429 && marketsCache && marketsCache.data.length > 0) {
+          return marketsCache.data;
+        }
+        throw e;
+      } finally {
+        getMarketsPromise = null;
+      }
+    })();
+
+    return getMarketsPromise;
   }
 
   async getCoinDetails(coinId: string): Promise<CoinDetailsModel> {

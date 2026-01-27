@@ -1,11 +1,12 @@
 .coin-card {
   background: rgba(15, 23, 42, 0.9);
-  border-radius: 0.75rem;
-  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  padding: 1.4rem 1.6rem;
   border: 1px solid rgba(148, 163, 184, 0.35);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.1rem;
+  min-width: 0;
 }
 
 .coin-card-header {
@@ -22,10 +23,11 @@
 }
 
 .coin-image {
-  width: 36px;
-  height: 36px;
+  width: 52px;
+  height: 52px;
   border-radius: 999px;
   background: #020617;
+  flex-shrink: 0;
 }
 
 .coin-text {
@@ -34,14 +36,14 @@
 }
 
 .coin-symbol {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .coin-name {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: #cbd5f5;
 }
 
@@ -52,19 +54,21 @@
 }
 
 .coin-more-info-button {
-  padding: 0.35rem 0.8rem;
+  padding: 0.5rem 1rem;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.7);
   background: rgba(15, 23, 42, 0.9);
   color: #e5e7eb;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
 }
 
+/* Switch scaled with card so it stays proportionate and clearly "of the card" */
 .coin-switch {
   position: relative;
   display: inline-flex;
-  width: 38px;
-  height: 20px;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
 .coin-switch input {
@@ -85,8 +89,8 @@
 .coin-switch-slider::before {
   position: absolute;
   content: "";
-  height: 14px;
-  width: 14px;
+  height: 18px;
+  width: 18px;
   left: 3px;
   bottom: 3px;
   background-color: white;
@@ -99,13 +103,13 @@
 }
 
 .coin-switch input:checked + .coin-switch-slider::before {
-  transform: translateX(16px);
+  transform: translateX(20px);
 }
 
 .coin-details {
   border-top: 1px solid rgba(148, 163, 184, 0.35);
-  padding-top: 0.6rem;
-  font-size: 0.85rem;
+  padding-top: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .coin-prices p {

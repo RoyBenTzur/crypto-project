@@ -4,6 +4,7 @@ import { useAppSelector } from "../../../store";
 import { coinGeckoService } from "../../../Services/CoinGeckoService";
 import { openAiService } from "../../../Services/OpenAiService";
 import { Loader } from "../../Shared/Loader/Loader";
+import { CoinCard } from "../../Shared/CoinCard/CoinCard";
 
 interface RecommendationState {
   loading: boolean;
@@ -17,9 +18,7 @@ function AiRecommendation() {
   const selectedIds = useAppSelector((state) => state.selectedCoins.ids);
   const coins = useAppSelector((state) => state.coins.items);
 
-  const [recommendations, setRecommendations] = useState<RecommendationMap>(
-    {}
-  );
+  const [recommendations, setRecommendations] = useState<RecommendationMap>({});
 
   const selectedCoins = selectedIds
     .map((id) => coins.find((coin) => coin.id === id))
@@ -45,15 +44,10 @@ function AiRecommendation() {
         [coinId]: { loading: false, text, error: undefined },
       }));
     } catch (e) {
-      const message =
-        e instanceof Error ? e.message : "Failed to get recommendation.";
+      const message = e instanceof Error ? e.message : "Failed to get recommendation.";
       setRecommendations((previous) => ({
         ...previous,
-        [coinId]: {
-          loading: false,
-          text: undefined,
-          error: message,
-        },
+        [coinId]: { loading: false, text: undefined, error: message },
       }));
     }
   }
@@ -80,32 +74,36 @@ function AiRecommendation() {
           const state = recommendations[coin.id];
 
           return (
-            <div key={coin.id} className="ai-coin-card">
-              <div className="ai-coin-header">
-                <span className="ai-coin-symbol">
-                  {coin.symbol.toUpperCase()}
-                </span>
-                <span className="ai-coin-name">{coin.name}</span>
-              </div>
+            <CoinCard
+              key={coin.id}
+              coin={coin}
+              hideDefaultActions={true}
+              rightContent={
+                <button
+                  type="button"
+                  className="ai-coin-button"
+                  onClick={() => handleClick(coin.id)}
+                  disabled={state?.loading}
+                >
+                  {state?.loading ? "Getting Recommendation..." : "Get Recommendation"}
+                </button>
+              }
+            />
+          );
+        })}
+      </div>
 
-              <button
-                type="button"
-                className="ai-coin-button"
-                onClick={() => handleClick(coin.id)}
-                disabled={state?.loading}
-              >
-                {state?.loading ? "Getting Recommendation..." : "Get Recommendation"}
-              </button>
+      <div className="ai-results">
+        {selectedCoins.map((coin) => {
+          const state = recommendations[coin.id];
+          if (!state) return null;
 
-              <div className="ai-coin-result">
-                {state?.loading && <Loader />}
-                {state?.error && (
-                  <p className="ai-error-text">{state.error}</p>
-                )}
-                {state?.text && !state.error && (
-                  <pre className="ai-result-text">{state.text}</pre>
-                )}
-              </div>
+          return (
+            <div key={coin.id} className="ai-coin-result">
+              <div className="ai-coin-result-title">{coin.symbol.toUpperCase()}</div>
+              {state.loading && <Loader />}
+              {state.error && <p className="ai-error-text">{state.error}</p>}
+              {state.text && !state.error && <pre className="ai-result-text">{state.text}</pre>}
             </div>
           );
         })}

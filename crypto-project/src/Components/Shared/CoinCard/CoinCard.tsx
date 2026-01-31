@@ -13,42 +13,35 @@ import { RemoveCoinDialog } from "../RemoveCoinDialog/RemoveCoinDialog";
 
 interface CoinCardProps {
   coin: CoinModel;
+  rightContent?: React.ReactNode;
+  hideDefaultActions?: boolean;
 }
 
 const TWO_MINUTES = 2 * 60 * 1000;
 
 export function CoinCard(props: CoinCardProps) {
-  const { coin } = props;
+  const { coin, rightContent, hideDefaultActions } = props;
+
   const dispatch = useAppDispatch();
   const selectedIds = useAppSelector((state) => state.selectedCoins.ids);
-  const dialogCoinId = useAppSelector(
-    (state) => state.selectedCoins.dialogCoinId
-  );
-  const detailsEntry = useAppSelector(
-    (state) => state.coins.detailsCache[coin.id]
-  );
+  const dialogCoinId = useAppSelector((state) => state.selectedCoins.dialogCoinId);
+  const detailsEntry = useAppSelector((state) => state.coins.detailsCache[coin.id]);
 
   const [isOpen, setIsOpen] = useState(false);
   const [isLoadingDetails, setIsLoadingDetails] = useState(false);
-  const [detailsError, setDetailsError] = useState<string | undefined>(
-    undefined
-  );
+  const [detailsError, setDetailsError] = useState<string | undefined>(undefined);
 
   const isSelected = selectedIds.includes(coin.id);
   const shouldShowDialog = dialogCoinId === coin.id;
 
   useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
+    if (!isOpen) return;
 
     const now = Date.now();
     const isCachedAndFresh =
       detailsEntry && now - detailsEntry.fetchedAt < TWO_MINUTES;
 
-    if (isCachedAndFresh) {
-      return;
-    }
+    if (isCachedAndFresh) return;
 
     async function loadDetails() {
       try {
@@ -63,7 +56,7 @@ export function CoinCard(props: CoinCardProps) {
             fetchedAt: Date.now(),
           })
         );
-      } catch (e) {
+      } catch {
         setDetailsError("Failed to load coin details.");
       } finally {
         setIsLoadingDetails(false);
@@ -85,12 +78,9 @@ export function CoinCard(props: CoinCardProps) {
     dispatch(cancelDialog());
   }
 
-  const usd =
-    detailsEntry?.data.market_data?.current_price?.usd ?? undefined;
-  const eur =
-    detailsEntry?.data.market_data?.current_price?.eur ?? undefined;
-  const ils =
-    detailsEntry?.data.market_data?.current_price?.ils ?? undefined;
+  const usd = detailsEntry?.data.market_data?.current_price?.usd ?? undefined;
+  const eur = detailsEntry?.data.market_data?.current_price?.eur ?? undefined;
+  const ils = detailsEntry?.data.market_data?.current_price?.ils ?? undefined;
 
   return (
     <div className="coin-card">
@@ -109,26 +99,32 @@ export function CoinCard(props: CoinCardProps) {
         </div>
 
         <div className="coin-actions">
-          <button
-            type="button"
-            className="coin-more-info-button"
-            onClick={handleToggleMoreInfo}
-          >
-            {isOpen ? "Hide Info" : "More Info"}
-          </button>
+          {hideDefaultActions ? (
+            rightContent ?? null
+          ) : (
+            <>
+              <button
+                type="button"
+                className="coin-more-info-button"
+                onClick={handleToggleMoreInfo}
+              >
+                {isOpen ? "Hide Info" : "More Info"}
+              </button>
 
-          <label className="coin-switch">
-            <input
-              type="checkbox"
-              checked={isSelected}
-              onChange={handleToggleSelected}
-            />
-            <span className="coin-switch-slider" />
-          </label>
+              <label className="coin-switch">
+                <input
+                  type="checkbox"
+                  checked={isSelected}
+                  onChange={handleToggleSelected}
+                />
+                <span className="coin-switch-slider" />
+              </label>
+            </>
+          )}
         </div>
       </div>
 
-      {isOpen && (
+      {!hideDefaultActions && isOpen && (
         <div className="coin-details">
           {isLoadingDetails && <p>Loading details...</p>}
           {detailsError && <p className="coin-details-error">{detailsError}</p>}

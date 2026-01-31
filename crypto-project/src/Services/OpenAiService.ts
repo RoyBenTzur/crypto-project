@@ -53,7 +53,7 @@ class OpenAiService {
           "",
           "Based on this data, reply with:",
           "1) BUY or DO NOT BUY on the first line.",
-          "2) A short paragraph (2–4 sentences) explaining the reasoning.",
+          "2) A short paragraph (2-4 sentences) explaining the reasoning.",
         ].join("\n"),
       },
     ];

@@ -15,22 +15,22 @@ function About() {
             lightweight AI-based recommendation for selected coins.
           </p>
           <p>
-            The project is built with React, TypeScript, Redux Toolkit, and
-            data from the CoinGecko and CryptoCompare public APIs. AI
-            recommendations are generated using the OpenAI Chat Completions
-            API.
+            The project is built with HTML, CSS, React, TypeScript, Redux Toolkit, and
+            data from the CoinGecko and CryptoCompare public APIs.<br></br>
+            AI recommendations are generated using the OpenAI Chat Completions
+            API. <br></br>
+            important note: Before buying any coin, do your own research ! 
           </p>
 
           <h3>Developer</h3>
           <p>
             Name: <strong>Roy Ben-Tzur</strong>
             <br />
-            Email: <strong>your.email@example.com</strong>
           </p>
         </div>
 
         <div className="about-image-wrapper">
-          <img src={RoyBenTzur} alt="Roy Ben-Tzur" className="about-image"  
+          <img src={RoyBenTzur} alt="Roy Ben-Tzur" className="about-image"
           />
         </div>
       </div>

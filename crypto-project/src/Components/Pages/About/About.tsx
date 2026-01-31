@@ -29,10 +29,7 @@ function About() {
         </div>
 
         <div className="about-image-wrapper">
-          <img
-            src={reactLogo}
-            alt="React logo"
-            className="about-image"
+          <img src="../crypto-project/images/Portrait - Roy/ Roy Ben-Tzur.jpg"
           />
         </div>
       </div>

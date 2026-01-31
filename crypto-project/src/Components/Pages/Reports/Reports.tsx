@@ -75,7 +75,7 @@ export default function Reports() {
 
     intervalId = window.setInterval(() => {
       void fetchPricesOnce();
-    }, 1000);
+    }, 2000);
 
     return () => {
       isCancelled = true;
@@ -104,7 +104,6 @@ export default function Reports() {
   );
 
   // Normalize each coin's line to its own min–max so all lines are visible
-  // (avoids USDT/BNB/ETH squashed at bottom when BTC is ~97k)
   function getYForSeries(price: number, points: PricePoint[]): number {
     if (points.length === 0) return chartHeight / 2;
     const seriesPrices = points.map((p) => p.price);

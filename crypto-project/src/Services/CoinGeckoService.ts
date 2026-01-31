@@ -3,8 +3,7 @@ import type { CoinModel } from "../Models/CoinModel";
 import type { CoinDetailsModel } from "../Models/CoinDetailsModel";
 import type { AiCoinMarketDataModel } from "../Models/AiCoinMarketDataModel";
 
-const COINGECKO_BASE_URL =
-  import.meta.env.DEV ? "/coingecko/api/v3" : "https://api.coingecko.com/api/v3";
+const COINGECKO_BASE_URL = "https://api.coingecko.com/api/v3";
 
 const MARKETS_CACHE_MS = 5 * 60 * 1000; // 5 minutes
 let marketsCache: { data: CoinModel[]; at: number } | null = null;

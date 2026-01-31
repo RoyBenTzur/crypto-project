@@ -34,7 +34,6 @@ function saveSelectedCoins(ids: string[]): void {
     const limited = ids.slice(0, 5);
     localStorage.setItem(SELECTED_COINS_KEY, JSON.stringify(limited));
   } catch {
-    // Ignore persistence errors (for example, in private mode)
   }
 }
 
@@ -105,7 +104,6 @@ const selectedCoinsSlice = createSlice({
         if (state.ids.length < 5) {
           state.ids.push(id);
         } else {
-          // Do not add the 6th coin yet; open the dialog instead
           state.dialogCoinId = id;
         }
       }

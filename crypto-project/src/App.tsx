@@ -2,10 +2,7 @@ import "./App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "./store";
-
 import { Navbar } from "./Components/Layout/Navbar/Navbar";
-
-// Default imports (NO curly braces)
 import Home from "./Components/Pages/Home/Home";
 import Reports from "./Components/Pages/Reports/Reports";
 import AiRecommendation from "./Components/Pages/AiRecommendation/AiRecommendation";

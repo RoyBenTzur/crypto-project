@@ -1,5 +1,6 @@
 import "./About.css";
-import reactLogo from "../../../assets/react.svg";
+import RoyBenTzur from "../../../../../crypto-project/images/Portrait - Roy/Roy Ben-Tzur.jpg";
+
 
 function About() {
   return (
@@ -29,7 +30,7 @@ function About() {
         </div>
 
         <div className="about-image-wrapper">
-          <img src="../crypto-project/images/Portrait - Roy/ Roy Ben-Tzur.jpg"
+          <img src={RoyBenTzur} alt="Roy Ben-Tzur" className="about-image"  
           />
         </div>
       </div>

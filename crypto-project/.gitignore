@@ -13,8 +13,7 @@ dist-ssr
 *.local
 .env
 .env.local
-.vite
-dist
+.vite/
 *.log
 .DS_Store
 

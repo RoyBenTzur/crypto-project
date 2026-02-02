@@ -1,7 +1,8 @@
 import axios from "axios";
+   
 
 const CRYPTOCOMPARE_BASE_URL =
-  "https://min-api.cryptocompare.com/data/pricemulti";
+  "https://min-api.cryptocompare.com/data/pricemulti?tsyms=usd&fsyms=<symbols>";
 
 type CryptoCompareResponse = {
   [symbol: string]: {

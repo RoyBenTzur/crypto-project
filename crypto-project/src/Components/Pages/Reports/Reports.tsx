@@ -109,7 +109,7 @@ export default function Reports() {
       isCancelled = true;
       if (intervalId !== undefined) window.clearInterval(intervalId);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [symbolsKey]);
 
   if (selectedSymbols.length === 0) {

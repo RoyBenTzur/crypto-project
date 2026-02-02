@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 .env
+.env.local
+.vite
+dist
+*.log
+.DS_Store
 
 # Editor directories and files
 .vscode/*
